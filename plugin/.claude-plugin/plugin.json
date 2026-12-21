@@ -1,7 +1,7 @@
 {
   "name": "memfind",
   "version": "1.1.0",
-  "description": "Section-level lookup over your markdown notes: Claude reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). No model calls, no embeddings. Needs the free memfind CLI.",
+  "description": "General agent skill for your markdown notes: the agent reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). Works with Claude, Codex, Cursor and any CLI agent. No model calls, no embeddings. Needs the memfind CLI (pipx install memfind).",
   "author": {
     "name": "Paper-Bag-dev",
     "url": "https://github.com/Paper-Bag-dev"

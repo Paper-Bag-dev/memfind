@@ -1,15 +1,27 @@
 {
   "name": "memfind",
-  "owner": {"name": "Paper-Bag-dev", "url": "https://github.com/Paper-Bag-dev"},
-  "metadata": {"description": "memfind: section-level lookup over markdown notes for Claude Code and other agents"},
+  "owner": {
+    "name": "Paper-Bag-dev",
+    "url": "https://github.com/Paper-Bag-dev"
+  },
+  "metadata": {
+    "description": "memfind: a general agent skill for section-level lookup over markdown notes"
+  },
   "plugins": [
     {
       "name": "memfind",
       "source": "./",
-      "description": "Section-level lookup over your markdown notes: the right ~1k tokens instead of whole files (88% fewer tokens). No model calls.",
+      "description": "General agent skill for your markdown notes: the agent reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). Works with Claude, Codex, Cursor and any CLI agent. No model calls, no embeddings. Needs the memfind CLI (pipx install memfind).",
       "version": "1.1.0",
       "category": "productivity",
-      "keywords": ["notes", "memory", "markdown", "obsidian", "search", "token-efficiency"]
+      "keywords": [
+        "notes",
+        "memory",
+        "markdown",
+        "obsidian",
+        "search",
+        "token-efficiency"
+      ]
     }
   ]
 }

@@ -1,9 +1,10 @@
 # memfind
 
 **Your AI agent reads 88% fewer tokens from your notes and still finds the answer.**
-A Claude Code plugin and a plain CLI for any coding agent (Codex, Cursor, Aider, Gemini CLI).
+A general agent skill: a plain CLI plus a SKILL.md that any coding agent can use
+(Codex, Cursor, Aider, Gemini CLI, Claude Code, your own). Claude Code also gets it as a plugin.
 
-**Claude Code** (plugin, no pip needed):
+**Claude Code** (plugin):
 
     /plugin install memfind --marketplace Paper-Bag-dev/memfind
 
@@ -16,7 +17,7 @@ On older Claude Code: `/plugin marketplace add Paper-Bag-dev/memfind`, then `/pl
 
 then add one line to its instructions, see [AGENTS.md](AGENTS.md).
 
-When Claude Code (or any agent) needs something from your notes, it usually opens the whole
+When your agent needs something from your notes, it usually opens the whole
 file: 5k, 10k, 30k tokens to find one paragraph. `memfind` splits your markdown notes at
 their headings and returns only the sections that match, about 1k tokens in all, with the
 path and line numbers to open more.
@@ -50,7 +51,7 @@ decision logs), comparing what memfind prints with reading the note that holds t
   for headings.
 
 ## Setup details
-- The plugin brings a skill, so Claude uses memfind for notes lookups on its own. On first use
+- The skill makes the agent use memfind for notes lookups on its own. On first use
   it asks which folders hold your notes and runs `memfind --init` for you.
 - `brew install fzf` (or your package manager) adds fuzzy matching on paths and headings;
   without it memfind ranks by word hits only.
