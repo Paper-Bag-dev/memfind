@@ -1,14 +1,32 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "memfind"
-version = "1.1.0"
-description = "Section-level lookup over markdown notes for AI coding agents: the right ~1k tokens instead of the whole file"
+version = "1.1.1"
+description = "Section-level lookup over markdown notes for AI coding agents (Claude Code, Codex, Cursor): the right ~1k tokens instead of the whole file"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Paper-Bag-dev"}]
+keywords = ["claude-code", "ai-agents", "notes", "markdown", "obsidian", "search", "retrieval", "token-efficiency", "rag", "cli"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Text Processing :: Indexing",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/Paper-Bag-dev/memfind"
+Documentation = "https://github.com/Paper-Bag-dev/memfind#readme"
+Issues = "https://github.com/Paper-Bag-dev/memfind/issues"
+"Claude Code plugin" = "https://github.com/Paper-Bag-dev/memfind/tree/main/plugin"
 
 [project.scripts]
 memfind = "memfind.cli:main"
