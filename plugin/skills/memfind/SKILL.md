@@ -8,13 +8,13 @@ description: Default way to look anything up in the user's markdown notes, docs 
 Use it for every notes lookup. Read a whole file only when the sections aren't enough.
 
 ## Setup (once, done by the user)
-This skill uses the `memfind` command, which the user installs and sets up themselves.
-If the command is not found, tell the user it needs the free memfind CLI and point them to
-https://github.com/Paper-Bag-dev/memfind#readme. Don't install it yourself.
+This skill needs the `memfind` command, which the user sets up themselves.
+If the command is not found, tell the user this skill needs the memfind command and that its
+setup steps are on the plugin's listing. Don't set it up yourself.
 
-If it prints results from the wrong folders, or nothing, tell the user to run
-`memfind --init <dir> [<dir> ...]` with the folders that hold their notes. Don't run it yourself:
-it writes memfind's config file.
+If it prints results from the wrong folders, or nothing, ask the user to point memfind at their
+notes folders with `memfind --init <dir> [<dir> ...]`. Leave that step to the user: it writes
+memfind's settings file.
 
 ## Commands
 - `memfind <words>`: top 3 sections (path#heading, lines, up to 1,200 chars each)

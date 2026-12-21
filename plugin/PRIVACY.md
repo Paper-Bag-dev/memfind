@@ -9,4 +9,4 @@ index of headings in `~/.cache/memfind/`, and prints matching sections to the ag
 - What you do with the printed sections is up to the agent you use, under that agent's own
   privacy terms.
 
-Questions: https://github.com/Paper-Bag-dev/memfind/issues
+Questions: use the support link on this listing.
