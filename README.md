@@ -1,0 +1,91 @@
+# memfind
+
+**Your AI agent reads 88% fewer tokens from your notes and still finds the answer.**
+
+When Claude Code (or any agent) needs something from your notes, it usually opens the whole
+file: 5k, 10k, 30k tokens to find one paragraph. `memfind` splits your markdown notes at
+their headings and returns only the sections that match, about 1k tokens in all, with the
+path and line numbers to open more.
+
+    $ memfind deploy rollback staging
+    == ~/notes/ops/deploy.md#Deploy › Rollback › Staging  (lines 88-104)
+    - Roll back with `helm rollback api 0` ...
+
+No model calls, no embeddings, no server, no dependencies beyond Python and (optionally) `fzf`.
+The index updates itself, per file, when a note changes.
+
+## Why it's useful
+Measured on a real working notes folder (about 450 markdown files, 6,000 sections: tickets, runbooks,
+decision logs), comparing what memfind prints with reading the note that holds the answer:
+
+| Test | Result |
+|---|---|
+| 10 single lookups (one fact each) | right note in the top 3: **10/10**; **88% fewer tokens** |
+| 5 questions needing facts from 2-3 notes, answered by re-querying | **6.6k tokens vs 43k** for whole notes (**85% less**) |
+
+- **Cheaper and longer sessions.** Less of the context window goes on notes, so an agent
+  keeps more room for the actual work, and context compaction comes later.
+- **Better answers.** The agent sees the section that matters, not 30k tokens of nearby text.
+- **Built for agents.** Output is plain text in a stable shape (`path#heading (lines a-b)`), so
+  an agent can follow up with `--open` or read exact lines.
+- **Typo-tolerant names, exact facts.** `fzf` fuzzy-matches the path and heading;
+  IDF-weighted word hits find facts buried under a vague heading (a rare word like
+  `retry_budget` outranks a common one like `module`).
+- **Handles messy notes.** Long logs with no headings are split per top-level bullet, so a
+  28 KB running log doesn't come back as one cut-off blob. Code fences are never mistaken
+  for headings.
+
+## Install
+    pip install git+https://github.com/Paper-Bag-dev/memfind
+    memfind --init ~/notes ~/Documents/vault     # the folders to index
+    memfind what did we decide about retries
+
+`brew install fzf` (or your package manager) for fuzzy name matching; without it memfind
+ranks by word hits only.
+
+## Use it from Claude Code
+Copy the skill so the agent uses memfind by default:
+
+    mkdir -p ~/.claude/skills && cp -R claude-code/skills/memfind ~/.claude/skills/
+
+and add one line to `~/.claude/CLAUDE.md`:
+
+    Every notes lookup starts with `memfind <words>`; re-query instead of reading whole files.
+
+## Commands
+| Command | Output |
+|---|---|
+| `memfind <words>` | top 3 sections, up to 1,200 chars each |
+| `memfind -l <words>` | paths and headings only (~130 tokens) |
+| `memfind --open '<path>#<heading>'` | one full section |
+| `memfind -n 5 -c 600 <words>` | more hits, shorter text |
+| `memfind --stats` | files, sections, size indexed |
+| `memfind --init DIR...` | set the folders to index |
+
+## Config
+`~/.config/memfind/config.json` (or `$MEMFIND_CONFIG`); every key is optional:
+
+    {
+      "roots": ["~/notes"],
+      "exclude_dirs": [".git", ".obsidian", "node_modules", "__pycache__", ".trash"],
+      "split_heading_max_level": 3,
+      "gist_chars": 140,
+      "default_top": 3,
+      "default_max_chars": 1200,
+      "cache_file": "~/.cache/memfind/index.json",
+      "split_bullets_over_chars": 3000
+    }
+
+## How it works
+1. **Index** (`index.py`): each note is split at headings up to `###` into sections, each with
+   its heading chain (`A › B › C`) and a one-line gist. Long heading-less sections split per
+   top-level bullet. The index is cached and rebuilt only for files whose mtime or size changed.
+2. **Rank** (`rank.py`): score = fzf rank of `path › heading › gist` + IDF-weighted query
+   words in the heading and the body. Deterministic.
+3. **Print** (`cli.py`): the top sections, each cut at a line boundary with a pointer to `--open`.
+
+## Measure it on your notes
+    python -m unittest discover -s tests
+    python tests/measure_savings.py    # your own query -> expected-note cases, see the file
+
+MIT license.
