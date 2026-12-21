@@ -1,0 +1,22 @@
+{
+  "name": "memfind",
+  "version": "1.1.0",
+  "description": "Section-level lookup over your markdown notes: Claude reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). No model calls, no embeddings. Needs the free memfind CLI.",
+  "author": {
+    "name": "Paper-Bag-dev",
+    "url": "https://github.com/Paper-Bag-dev"
+  },
+  "homepage": "https://github.com/Paper-Bag-dev/memfind",
+  "repository": "https://github.com/Paper-Bag-dev/memfind",
+  "license": "MIT",
+  "keywords": [
+    "notes",
+    "memory",
+    "markdown",
+    "obsidian",
+    "search",
+    "retrieval",
+    "token-efficiency",
+    "context"
+  ]
+}
