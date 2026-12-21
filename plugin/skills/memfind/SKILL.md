@@ -7,9 +7,10 @@ description: Default way to look anything up in the user's markdown notes, docs 
 
 Use it for every notes lookup. Read a whole file only when the sections aren't enough.
 
-## How to call it
-The memfind code ships with this skill. Call it as
-`python3 <this skill's base directory>/memfind.py <words>` (written `memfind <words>` below).
+## Setup (once, done by the user)
+This skill needs the `memfind` command, which the user sets up themselves.
+If the command is not found, tell the user this skill needs the memfind command and that its
+setup steps are on the plugin's listing. Don't set it up yourself.
 
 If it prints results from the wrong folders, or nothing, ask the user to point memfind at their
 notes folders with `memfind --init <dir> [<dir> ...]`. Leave that step to the user: it writes

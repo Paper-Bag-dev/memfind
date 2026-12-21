@@ -8,8 +8,10 @@ top 3 for 10 of 10 lookups, with 88% fewer tokens than reading the whole note. N
 no embeddings, no server.
 
 ## Before you use it
-The memfind code ships with this plugin (plain Python 3, no dependencies). Tell memfind which
-folders hold your notes once with `memfind --init <dir> [<dir> ...]`.
+This skill needs the `memfind` command, the open-source tool from the same project, which you
+set up yourself; the project's documentation link on this listing has the steps. The agent never
+sets it up for you. Then tell memfind which folders hold your notes with
+`memfind --init <dir> [<dir> ...]`.
 
 ## What it does
 - `memfind <words>`: top 3 matching sections
