@@ -8,7 +8,7 @@ top 3 for 10 of 10 lookups, with 88% fewer tokens than reading the whole note. N
 no embeddings, no server.
 
 ## Setup
-1. Install the memfind command-line tool: see https://github.com/Paper-Bag-dev/memfind#readme
+1. Install the memfind command-line tool: `pipx install memfind` (or `pip install memfind`)
 2. Install this plugin. Claude then uses memfind for notes lookups on its own; on first use it
    asks which folders hold your notes.
 

@@ -11,7 +11,7 @@ On older Claude Code: `/plugin marketplace add Paper-Bag-dev/memfind`, then `/pl
 
 **Any other agent** (CLI):
 
-    pip install git+https://github.com/Paper-Bag-dev/memfind
+    pip install memfind            # or: pipx install memfind
     memfind --init ~/notes          # the folders that hold your notes
 
 then add one line to its instructions, see [AGENTS.md](AGENTS.md).
