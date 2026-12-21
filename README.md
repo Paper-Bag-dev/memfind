@@ -38,6 +38,24 @@ decision logs), comparing what memfind prints with reading the note that holds t
 | 10 single lookups (one fact each) | right note in the top 3: **10/10**; **88% fewer tokens** |
 | 5 questions needing facts from 2-3 notes, answered by re-querying | **6.6k tokens vs 43k** for whole notes (**85% less**) |
 
+**Against grep** (what an agent does without memfind), same 10 lookups, no model calls
+(`python tests/bench_grep.py` runs it on your own cases):
+
+| Strategy | Tokens read | Reached the right note |
+|---|---|---|
+| grep word list, then read the best-ranked files whole | 317k | 6/10 |
+| grep the rarest word, 10 lines of context, every file | 600k | 10/10 |
+| careful agent: grep the rarest word, 3 lines of context, top 3 files | 114k | 6/10 |
+| open the right note directly (if you already knew which) | 65k | 10/10 |
+| **memfind** | **7.6k** | **10/10** |
+
+Grep misses because common words (a product name, "bot") match hundreds of notes, and
+ranking files by word count picks the wrong ones. memfind ranks *sections*, weights rare
+words higher and matches headings, so the right part comes first. Caveats: one person's
+notes, 10 lookups they chose; "reached" means the right note is in the output, not that an
+agent then answered correctly; the grep strategies are simulated, and an agent could
+recover from a miss by searching again (spending more).
+
 - **Cheaper and longer sessions.** Less of the context window goes on notes, so an agent
   keeps more room for the actual work, and context compaction comes later.
 - **Better answers.** The agent sees the section that matters, not 30k tokens of nearby text.
