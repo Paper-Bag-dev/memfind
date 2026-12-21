@@ -1,7 +1,7 @@
 {
   "name": "memfind",
-  "version": "1.1.2",
-  "description": "General agent skill for your markdown notes: the agent reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). No model calls, no embeddings. Needs the open-source memfind command, which you set up yourself.",
+  "version": "1.2.0",
+  "description": "General agent skill for your markdown notes: the agent reads the right ~1k tokens instead of whole files (88% fewer tokens, 10/10 hits). No model calls, no embeddings. The memfind code ships with the plugin; nothing to set up.",
   "author": {
     "name": "Paper-Bag-dev"
   },
