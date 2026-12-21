@@ -1,0 +1,15 @@
+{
+  "name": "memfind",
+  "owner": {"name": "Paper-Bag-dev", "url": "https://github.com/Paper-Bag-dev"},
+  "metadata": {"description": "memfind: section-level lookup over markdown notes for Claude Code and other agents"},
+  "plugins": [
+    {
+      "name": "memfind",
+      "source": "./",
+      "description": "Section-level lookup over your markdown notes: the right ~1k tokens instead of whole files (88% fewer tokens). No model calls.",
+      "version": "1.1.0",
+      "category": "productivity",
+      "keywords": ["notes", "memory", "markdown", "obsidian", "search", "token-efficiency"]
+    }
+  ]
+}

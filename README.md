@@ -1,6 +1,20 @@
 # memfind
 
 **Your AI agent reads 88% fewer tokens from your notes and still finds the answer.**
+A Claude Code plugin and a plain CLI for any coding agent (Codex, Cursor, Aider, Gemini CLI).
+
+**Claude Code** (plugin, no pip needed):
+
+    /plugin install memfind --marketplace Paper-Bag-dev/memfind
+
+On older Claude Code: `/plugin marketplace add Paper-Bag-dev/memfind`, then `/plugin install memfind@memfind`.
+
+**Any other agent** (CLI):
+
+    pip install git+https://github.com/Paper-Bag-dev/memfind
+    memfind --init ~/notes          # the folders that hold your notes
+
+then add one line to its instructions, see [AGENTS.md](AGENTS.md).
 
 When Claude Code (or any agent) needs something from your notes, it usually opens the whole
 file: 5k, 10k, 30k tokens to find one paragraph. `memfind` splits your markdown notes at
@@ -35,22 +49,13 @@ decision logs), comparing what memfind prints with reading the note that holds t
   28 KB running log doesn't come back as one cut-off blob. Code fences are never mistaken
   for headings.
 
-## Install
-    pip install git+https://github.com/Paper-Bag-dev/memfind
-    memfind --init ~/notes ~/Documents/vault     # the folders to index
-    memfind what did we decide about retries
-
-`brew install fzf` (or your package manager) for fuzzy name matching; without it memfind
-ranks by word hits only.
-
-## Use it from Claude Code
-Copy the skill so the agent uses memfind by default:
-
-    mkdir -p ~/.claude/skills && cp -R claude-code/skills/memfind ~/.claude/skills/
-
-and add one line to `~/.claude/CLAUDE.md`:
-
-    Every notes lookup starts with `memfind <words>`; re-query instead of reading whole files.
+## Setup details
+- The plugin brings a skill, so Claude uses memfind for notes lookups on its own. On first use
+  it asks which folders hold your notes and runs `memfind --init` for you.
+- `brew install fzf` (or your package manager) adds fuzzy matching on paths and headings;
+  without it memfind ranks by word hits only.
+- Codex and other agents that load SKILL.md skills: copy `skills/memfind/` into their skills
+  folder. Agents without skills: one line in AGENTS.md, see [AGENTS.md](AGENTS.md).
 
 ## Commands
 | Command | Output |
