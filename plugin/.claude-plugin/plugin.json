@@ -18,5 +18,9 @@
     "retrieval",
     "token-efficiency",
     "context"
-  ]
+  ],
+  "displayName": "memfind",
+  "documentationUrl": "https://github.com/Paper-Bag-dev/memfind#readme",
+  "supportUrl": "https://github.com/Paper-Bag-dev/memfind/issues",
+  "privacyPolicyUrl": "https://github.com/Paper-Bag-dev/memfind/blob/main/plugin/PRIVACY.md"
 }
